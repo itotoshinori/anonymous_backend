@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use App\Mail\SendMail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class AuthController extends Controller
@@ -31,9 +32,6 @@ class AuthController extends Controller
             now()->addDays(30)
         )->plainTextToken;
 
-        // ウェルカムメールを送信
-        Mail::to($user->email)->send(new SendMail($user));
-
         return response()->json([
             'message' => 'ログインしました',
             'user' => $user,
@@ -50,6 +48,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        $user = Auth::user(); 
         $request->user()->currentAccessToken()?->delete();
 
         return response()->json([

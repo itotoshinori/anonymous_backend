@@ -4,52 +4,34 @@ namespace App\Mail;
 
 use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;                                                                                                                     
 use Illuminate\Queue\SerializesModels;
 
 class SendMail extends Mailable
 {
     use Queueable, SerializesModels;
-    public User $user;
+    public object $send_mails;
+    public bool $is_public;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(User $user)
+    public function __construct(object $send_mails, bool $is_public)
     {
-         $this->user = $user;
-    }
-
-    /**
-     * Get the message envelope.
-     */
-    public function envelope(): Envelope
-    {
-        return new Envelope(
-            subject: 'メールを送信しました',
-        );
+        $this->send_mails = $send_mails;
+        $this->is_public = $is_public;
     }
 
     /**
      * Get the message content definition.
      */
-    public function content(): Content
+    public function build()
     {
-        return new Content(
-            view: 'emails.mail_content',
-        );
-    }
-
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
-     */
-    public function attachments(): array
-    {
-        return [];
+        return $this->subject('ホームページから問い合わせ')
+            ->view('emails.mail_content') 
+            ->with([
+                'send_mails' => $this->send_mails,
+                'is_public' => $this->is_public,
+            ]);
     }
 }

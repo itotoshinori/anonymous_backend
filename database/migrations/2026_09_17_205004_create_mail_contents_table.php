@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mail_content', function (Blueprint $table) {
+        Schema::create('mail_contents', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->string('name');
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('mail_content');
+        Schema::dropIfExists('mail_contents');
     }
 };
