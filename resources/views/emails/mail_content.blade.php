@@ -9,7 +9,7 @@
 
 <div>
     <div>続きのコメントを入力する場合は、下記のリンクフォームから入力してください。(3日以内有効)</div>
-    <div>{{ rtrim((string) config('app.frontend_url', 'http://localhost:3000'), '/') }}/contact?contact_id={{ optional($send_mails->first())->contact_id }}&is_public={{ $is_public ? 'true' : 'false' }}</div>
+    <div>{{ rtrim((string) config('app.frontend_url', 'http://localhost:3000'), '/') }}/?contact_id={{ optional($send_mails->first())->contact_id }}&is_public={{ $is_public ? 'true' : 'false' }}</div>
 </div>
     
 @foreach($send_mails as $send_mail)

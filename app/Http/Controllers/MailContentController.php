@@ -80,7 +80,7 @@ class MailContentController extends Controller
         try {
             $mail_content = MailContent::create($request->all());
             $send_mails = MailContent::where('contact_id', $mail_content->contact_id)->orderBy('created_at', 'desc')->get();
-            //Mail::to($mail_content->email)->send(new SendMail($send_mails,true));
+            Mail::to($mail_content->email)->send(new SendMail($send_mails,true));
             Mail::to('tito40358@gmail.com')->send(new SendMail($send_mails,false));
         } catch (\Throwable $e) {
             Log::error('メール送信失敗: ' . $e->getMessage());
