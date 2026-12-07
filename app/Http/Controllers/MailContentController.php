@@ -51,7 +51,6 @@ class MailContentController extends Controller
      */
     public function store(StoreMailContentRequest $request)
     {
-        Log::info($request->all());
         $constants = config('constants.randam_numbers');
         // 配列のキー一覧を取得
         $keys = array_values($constants);
@@ -62,7 +61,6 @@ class MailContentController extends Controller
             ], 422);
         }
         $contact_id = $request->input('contact_id');
-        Log::info($request->all());
         if (empty($contact_id)) {
             $previous_mail = MailContent::where('email', $request->input('email'))
                 ->where('created_at', '>=', now()->subDays(3))
